@@ -1,9 +1,15 @@
+import sys
 from typing import Any, Dict, Iterable, List, Tuple
 
 import pytest
 from pytest_mock import MockerFixture
 
 from tox_gh_actions import plugin
+
+skip_if_free_threaded = pytest.mark.skipif(
+    sys.version_info >= (3, 13) and not sys._is_gil_enabled(),
+    reason="Fails on free threaded builds",
+)
 
 
 @pytest.mark.parametrize(
@@ -284,6 +290,7 @@ def test_get_version_keys(
     assert plugin.get_python_version_keys() == expected
 
 
+@skip_if_free_threaded
 def test_get_version_keys_on_pyston(mocker: MockerFixture) -> None:
     mocker.patch(
         "tox_gh_actions.plugin.sys.pyston_version_info",

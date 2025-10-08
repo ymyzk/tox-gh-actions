@@ -19,7 +19,7 @@ jobs:
           - macos-26-intel  # macos-26 (Intel)
           - macos-latest  # macos-26 (Apple Silicon ARM)
           - windows-latest  # windows-2025
-        python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14, 3.15, pypy-3.8, pypy-3.9, pypy-3.10, pypy-3.11, pypy-3.12, graalpy-25]
+        python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14, 3.14t, 3.15, 3.15t, pypy-3.8, pypy-3.9, pypy-3.10, pypy-3.11, pypy-3.12, graalpy-25]
         include:
           - platform: ubuntu-22.04
             python-version: 3.7
