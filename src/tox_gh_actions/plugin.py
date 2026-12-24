@@ -175,7 +175,6 @@ def get_python_version_keys() -> List[str]:
     - CPython 3.8.z => [3.8, 3]
     - CPython 3.14.z free-threading build => [3.14t, 3t]
     - PyPy 3.6 (v7.3.z) => [pypy-3.6, pypy-3, pypy3]
-    - Pyston based on Python CPython 3.8.8 (v2.2) => [pyston-3.8, pyston-3]
 
     """
     major_version = str(sys.version_info[0])
@@ -185,11 +184,6 @@ def get_python_version_keys() -> List[str]:
         return [
             "pypy-" + major_minor_version + suffix,
             "pypy-" + major_version + suffix,
-        ]
-    elif hasattr(sys, "pyston_version_info"):  # Pyston
-        return [
-            "pyston-" + major_minor_version + suffix,
-            "pyston-" + major_version + suffix,
         ]
     else:
         # Assume this is running on CPython

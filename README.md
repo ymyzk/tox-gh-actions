@@ -191,25 +191,20 @@ python =
 ```
 
 PyPy is also supported in the `python` configuration key.
-Support of Pyston is experimental and not tested by our CI.
 
  `tox.ini`:
 ```ini
 [tox]
-envlist = py313, py314, pypy3, pyston38
+envlist = py313, py314, pypy3
 
 [gh-actions]
 python =
     3.13: py313
     3.14: py314, mypy
     pypy-3.11: pypy3
-    pyston-3.8: pyston38
 
 [testenv]
 ...
-
-[testenv:pyston38]
-basepython = pyston38
 ```
 
 You can also specify without minor versions in the `python` configuration key.
