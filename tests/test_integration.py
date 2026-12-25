@@ -3,11 +3,23 @@ import sys
 
 import pytest
 from pytest import MonkeyPatch
+import tox.pytest as tox_pytest
 from tox.pytest import ToxProjectCreator, init_fixture  # noqa: F401
+import tox.run as tox_run
 
 requires_cpython = pytest.mark.skipif(
     sys.implementation.name != "cpython", reason="Requires CPython to run this test"
 )
+
+
+@pytest.fixture(autouse=True)
+def restore_tox_setup_state(monkeypatch: MonkeyPatch) -> None:
+    # Some tox pytest helpers can capture a setup-state wrapper instead of the
+    # original function on Python 3.15, causing recursive calls.
+    if sys.version_info >= (3, 15):
+        monkeypatch.setattr(
+            tox_pytest, "previous_setup_state", tox_run.setup_state, raising=False
+        )
 
 
 @pytest.mark.integration
