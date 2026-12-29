@@ -36,6 +36,7 @@ def tox_add_core_config(core_conf: ConfigSet, state: State) -> None:
             "tox-gh-actions won't override envlist because "
             "envlist is explicitly given via TOXENV or -e option"
         )
+        return
 
     original_envlist: EnvList = config.core["envlist"]
     logger.debug("original envlist: %s", original_envlist.envs)

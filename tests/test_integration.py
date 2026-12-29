@@ -102,3 +102,40 @@ python =
         "default environments:",
         f"py{sys.version_info[0]}{sys.version_info[1]} -> [no description]",
     ] == list(takewhile(bool, result.out.splitlines()))
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("selection", ["command-line", "TOXENV"])
+def test_explicit_env_skips_matrix_config(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, selection: str
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TOXENV", raising=False)
+    project = tox_project(
+        {
+            "tox.ini": """
+[tox]
+envlist = default-check
+
+[testenv]
+package = skip
+
+[testenv:manual-check]
+description = run a manually selected check
+
+[gh-actions]
+python =
+    no mapping is needed for the explicitly selected environment
+"""
+        }
+    )
+
+    if selection == "TOXENV":
+        monkeypatch.setenv("TOXENV", "manual-check")
+        result = project.run("run")
+    else:
+        result = project.run("run", "-e", "manual-check")
+
+    result.assert_success()
+    assert "manual-check: OK" in result.out
+    assert "default-check: OK" not in result.out
