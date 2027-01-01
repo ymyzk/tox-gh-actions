@@ -114,3 +114,38 @@ python =
         "default environments:",
         f"py{sys.version_info[0]}{sys.version_info[1]} -> [no description]",
     ] == list(takewhile(bool, result.out.splitlines()))
+
+
+@pytest.mark.integration
+@requires_cpython
+def test_equals_mapping_separators(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TOXENV", raising=False)
+    monkeypatch.setenv("PLATFORM", "ubuntu-latest")
+    version = f"{sys.version_info[0]}.{sys.version_info[1]}"
+    project = tox_project(
+        {
+            "tox.ini": f"""
+[tox]
+envlist = unit-linux, unit-macos, dummy
+
+[gh-actions]
+python =
+    2.6 = dummy
+    {version} = unit
+
+[gh-actions:env]
+PLATFORM =
+    ubuntu-latest = linux
+    macos-latest = macos
+"""
+        }
+    )
+    result = project.run("list")
+    result.assert_success()
+    assert result.out.splitlines() == [
+        "default environments:",
+        "unit-linux -> [no description]",
+    ]
