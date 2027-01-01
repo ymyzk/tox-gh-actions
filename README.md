@@ -94,6 +94,11 @@ python =
 """
 ```
 
+Mappings in `[gh-actions]` and `[gh-actions:env]` also accept `=` instead
+of `:`, e.g. `3.12 = py312`. With tox 4.x before 4.39, use `=` to keep
+mapping keys from appearing as additional environments in `tox list`.
+Lines containing `:` are still split at the first colon, as before.
+
 #### Workflow Configuration
 `.github/workflows/<workflow>.yml`:
 ```yaml

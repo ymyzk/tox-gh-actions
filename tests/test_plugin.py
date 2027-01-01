@@ -315,3 +315,11 @@ def test_is_running_on_actions(
 ) -> None:
     mocker.patch("tox_gh_actions.plugin.os.environ", environ)
     assert plugin.is_running_on_actions() == expected
+
+
+def test_parse_mixed_mapping_separators() -> None:
+    assert plugin.parse_dict("3.11: py311\n3.12 = py312\ntag=stable: release") == {
+        "3.11": "py311",
+        "3.12": "py312",
+        "tag=stable": "release",
+    }

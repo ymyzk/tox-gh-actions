@@ -280,5 +280,6 @@ def parse_dict(value: str) -> Dict[str, str]:
         }
     """
     lines = [line.strip() for line in value.strip().splitlines()]
-    pairs = [line.split(":", 1) for line in lines if line]
+    # Prefer the original separator so a key containing "=" keeps its meaning.
+    pairs = [line.split(":" if ":" in line else "=", 1) for line in lines if line]
     return dict((k.strip(), v.strip()) for k, v in pairs)
